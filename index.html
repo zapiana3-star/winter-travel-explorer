@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나의 겨울방학 여행지 탐색기</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #eff6ff;
+      --accent: #0284c7;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --border: #e2e8f0;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-text: #92400e;
+      --danger-bg: #fef2f2;
+      --danger-text: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    /* 헤더 */
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0369a1 100%);
+      color: #ffffff;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+    }
+
+    /* 수업용 안내 배너 */
+    .notice-banner {
+      background-color: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* 검색 필터 박스 */
+    .filter-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      margin-bottom: 1.25rem;
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .filter-group label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .filter-group select,
+    .filter-group input {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background-color: #ffffff;
+    }
+
+    .filter-group select:focus,
+    .filter-group input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+
+    .filter-actions {
+      margin-top: 1rem;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.15s;
+    }
+
+    .btn-reset {
+      background-color: #e2e8f0;
+      color: #334155;
+    }
+
+    .btn-reset:hover {
+      background-color: #cbd5e1;
+    }
+
+    /* 요약 대시보드 */
+    .summary-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .summary-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .summary-label {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    .summary-value {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .summary-sub {
+      font-size: 0.78rem;
+      color: #64748b;
+    }
+
+    /* 섹션 제목 */
+    .section-header {
+      margin: 1.75rem 0 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .section-badge {
+      font-size: 0.82rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-weight: 700;
+      background-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .section-badge.warn {
+      background-color: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    /* 상품 카드 그리드 */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 480px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+      header h1 {
+        font-size: 1.45rem;
+      }
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .product-card.missing-price {
+      border-color: #fca5a5;
+      background-color: #fffafa;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .location-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: #e0f2fe;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      margin-bottom: 0.35rem;
+    }
+
+    .product-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .status-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      white-space: nowrap;
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .status-pill.alert {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid #fecaca;
+    }
+
+    .theme-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.4rem;
+    }
+
+    .theme-tag {
+      font-size: 0.78rem;
+      background: #f1f5f9;
+      color: #334155;
+      padding: 0.15rem 0.5rem;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    .info-box {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 0.85rem;
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      border: 1px solid #f1f5f9;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .info-row span:first-child {
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
+    .info-row span:last-child {
+      font-weight: 600;
+      text-align: right;
+      word-break: keep-all;
+    }
+
+    .price-box {
+      border-top: 1px dashed var(--border);
+      border-bottom: 1px dashed var(--border);
+      padding: 0.85rem 0;
+    }
+
+    .price-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.4rem;
+    }
+
+    .price-main .label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .price-main .amount {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .price-main .amount.missing {
+      color: var(--danger-text);
+      font-size: 1.05rem;
+    }
+
+    .price-sub {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    /* 추천 명소 영역 */
+    .attractions-section h4 {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 0.55rem;
+    }
+
+    .attraction-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .attraction-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.75rem;
+      font-size: 0.84rem;
+    }
+
+    .attraction-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.25rem;
+      flex-wrap: wrap;
+    }
+
+    .attraction-name {
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .attraction-meta {
+      font-size: 0.76rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .attraction-desc {
+      color: var(--text-sub);
+      font-size: 0.82rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .attraction-link {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .attraction-link:hover {
+      text-decoration: underline;
+    }
+
+    /* 빈 결과 및 오류 안내 */
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      background: var(--card-bg);
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      color: var(--text-sub);
+    }
+
+    .empty-state p {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: var(--text-main);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-size: 0.82rem;
+      color: #64748b;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>❄️ 나의 겨울방학 여행지 탐색기</h1>
+    <p>원하는 출발일, 여행지, 테마, 예산과 비행시간 조건으로 맞춤 겨울 여행지를 찾아보세요.</p>
+  </header>
+
+  <main class="container">
+    <!-- 필수 안내 문구 -->
+    <div class="notice-banner" role="alert">
+      <span>⚠️</span>
+      <span>안내: 표시된 모든 가격은 수업용 계획 추정치이며, 실제 예약 전 항공사 및 숙박업체의 최신 요금을 반드시 확인해야 합니다.</span>
+    </div>
+
+    <!-- 검색 필터 -->
+    <section class="filter-card" aria-label="여행 조건 검색">
+      <div class="filter-grid">
+        <div class="filter-group">
+          <label for="filter-date">출발일</label>
+          <select id="filter-date">
+            <option value="">전체 출발일</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-country">국가</label>
+          <select id="filter-country">
+            <option value="">전체 국가</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-city">도시</label>
+          <select id="filter-city">
+            <option value="">전체 도시</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-theme">여행테마</label>
+          <select id="filter-theme">
+            <option value="">전체 테마</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-budget">1인 예산 상한 (원)</label>
+          <input type="number" id="filter-budget" placeholder="예: 800000" min="0" step="10000" />
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-flight">최대 편도 비행시간 (시간 이내)</label>
+          <select id="filter-flight">
+            <option value="">전체 비행시간</option>
+            <option value="2">2시간 이내</option>
+            <option value="3">3시간 이내</option>
+            <option value="5">5시간 이내</option>
+            <option value="6">6시간 이내</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-actions">
+        <button type="button" class="btn btn-reset" id="btn-reset">조건 초기화</button>
+      </div>
+    </section>
+
+    <!-- 검색 요약 결과 -->
+    <section class="summary-bar" aria-label="검색 결과 요약">
+      <div class="summary-item">
+        <span class="summary-label">전체 검색 결과</span>
+        <span class="summary-value" id="stat-total-count">0건</span>
+        <span class="summary-sub" id="stat-breakdown">예산 추천 0건 / 가격 확인 필요 0건</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">평균 1인 예상총경비</span>
+        <span class="summary-value" id="stat-avg-cost">-</span>
+        <span class="summary-sub">가격 정보가 확정된 추천 상품 기준</span>
+      </div>
+    </section>
+
+    <!-- 예산 추천 상품 목록 -->
+    <div class="section-header">
+      <h2>추천 여행상품 목록</h2>
+      <span class="section-badge" id="valid-badge">0건</span>
+    </div>
+    <section id="valid-products-container" class="product-grid"></section>
+
+    <!-- 가격 확인 필요 상품 목록 (별도 표시) -->
+    <div id="missing-section-wrapper" style="display: none;">
+      <div class="section-header">
+        <h2>가격 확인 필요 상품 (예산 추천 제외)</h2>
+        <span class="section-badge warn" id="missing-badge">0건</span>
+      </div>
+      <section id="missing-products-container" class="product-grid"></section>
+    </div>
+  </main>
+
+  <footer>
+    본 페이지의 가격 정보는 수업용 계획 추정치이며 실제 예약 전 확인이 필요합니다.
+  </footer>
+
+  <!-- 기존 data.js 파일 로드 -->
+  <script src="data.js"></script>
+
+  <script>
+    (function () {
+      // 데이터 로드 확인
+      if (typeof TRAVEL_DATA === "undefined" || !TRAVEL_DATA.products || !TRAVEL_DATA.attractions) {
+        document.getElementById("valid-products-container").innerHTML =
+          '<div class="empty-state"><p>데이터 파일(data.js)을 불러오지 못했습니다.</p><span>index.html과 같은 폴더에 data.js 파일이 있는지 확인해주세요.</span></div>';
+        return;
+      }
+
+      const products = TRAVEL_DATA.products;
+      const attractions = TRAVEL_DATA.attractions;
+
+      // 명소 매핑 맵 생성
+      // data.js의 추천명소ID("2,3,4,5")는 엑셀 행 번호(2행 -> A001) 기준이므로 인덱스로 매칭 및 명소ID 직접 매칭 모두 지원
+      const attractionById = {};
+      attractions.forEach((attr) => {
+        attractionById[attr["명소ID"]] = attr;
+      });
+
+      function getRecommendedAttractions(recIdString) {
+        if (!recIdString) return [];
+        const tokens = String(recIdString)
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean);
+
+        return tokens
+          .map((token) => {
+            if (attractionById[token]) {
+              return attractionById[token];
+            }
+            const num = parseInt(token, 10);
+            // 엑셀 데이터 시작 행(2행 = 배열 인덱스 0) 기준 매핑
+            if (!isNaN(num) && num >= 2 && attractions[num - 2]) {
+              return attractions[num - 2];
+            }
+            return null;
+          })
+          .filter(Boolean)
+          .slice(0, 4);
+      }
+
+      // 항공료 또는 숙박비 누락 여부 확인 함수
+      function isPriceMissing(product) {
+        const air = product["왕복항공료_1인_원"];
+        const hotel = product["숙박비_1실3박_2인_원"];
+        const total = product["예상총경비_1인_원"];
+        return (
+          air === null ||
+          air === undefined ||
+          hotel === null ||
+          hotel === undefined ||
+          total === null ||
+          total === undefined ||
+          product["가격정보상태"] === "가격 확인 필요"
+        );
+      }
+
+      // 숫자 금액 포맷
+      function formatKRW(value) {
+        if (value === null || value === undefined || isNaN(value)) {
+          return "가격 확인 필요";
+        }
+        return Number(value).toLocaleString("ko-KR") + "원";
+      }
+
+      // DOM 요소 참조
+      const dateSelect = document.getElementById("filter-date");
+      const countrySelect = document.getElementById("filter-country");
+      const citySelect = document.getElementById("filter-city");
+      const themeSelect = document.getElementById("filter-theme");
+      const budgetInput = document.getElementById("filter-budget");
+      const flightSelect = document.getElementById("filter-flight");
+      const resetBtn = document.getElementById("btn-reset");
+
+      // 셀렉트 박스 옵션 초기화
+      function initFilters() {
+        const dates = [...new Set(products.map((p) => p["출발일"]))].sort();
+        dates.forEach((d) => {
+          const opt = document.createElement("option");
+          opt.value = d;
+          opt.textContent = d;
+          dateSelect.appendChild(opt);
+        });
+
+        const countries = [...new Set(products.map((p) => p["국가"]))];
+        countries.forEach((c) => {
+          const opt = document.createElement("option");
+          opt.value = c;
+          opt.textContent = c;
+          countrySelect.appendChild(opt);
+        });
+
+        updateCityOptions();
+
+        // '·'로 구분된 개별 테마 추출
+        const themeSet = new Set();
+        products.forEach((p) => {
+          if (p["여행테마"]) {
+            p["여행테마"].split("·").forEach((t) => {
+              const trimmed = t.trim();
+              if (trimmed) themeSet.add(trimmed);
+            });
+          }
+        });
+
+        [...themeSet].forEach((t) => {
+          const opt = document.createElement("option");
+          opt.value = t;
+          opt.textContent = t;
+          themeSelect.appendChild(opt);
+        });
+      }
+
+      // 국가 선택에 따른 도시 옵션 연동
+      function updateCityOptions() {
+        const selectedCountry = countrySelect.value;
+        const currentCity = citySelect.value;
+
+        const filteredProducts = selectedCountry
+          ? products.filter((p) => p["국가"] === selectedCountry)
+          : products;
+
+        const cities = [...new Set(filteredProducts.map((p) => p["도시"]))];
+
+        citySelect.innerHTML = '<option value="">전체 도시</option>';
+        cities.forEach((city) => {
+          const opt = document.createElement("option");
+          opt.value = city;
+          opt.textContent = city;
+          citySelect.appendChild(opt);
+        });
+
+        if (cities.includes(currentCity)) {
+          citySelect.value = currentCity;
+        }
+      }
+
+      // 상품 카드 HTML 생성
+      function createProductCardHTML(product) {
+        const missing = isPriceMissing(product);
+        const recAttractions = getRecommendedAttractions(product["추천명소ID"]);
+        const themes = product["여행테마"]
+          ? product["여행테마"].split("·").map((t) => `<span class="theme-tag">#${t.trim()}</span>`).join("")
+          : "";
+
+        const attractionsHTML = recAttractions
+          .map(
+            (attr) => `
+            <div class="attraction-item">
+              <div class="attraction-header">
+                <span class="attraction-name">${attr["명소명"]}</span>
+                <span class="attraction-meta">${attr["여행테마"]} · 약 ${attr["예상체류시간_시간"]}시간</span>
+              </div>
+              <p class="attraction-desc">${attr["소개"]}</p>
+              <a class="attraction-link" href="${attr["정보URL"]}" target="_blank" rel="noopener noreferrer">공식/관광 정보 보기 ↗</a>
+            </div>
+          `
+          )
+          .join("");
+
+        return `
+          <article class="product-card ${missing ? "missing-price" : ""}">
+            <div>
+              <div class="card-top">
+                <div>
+                  <span class="location-tag">${product["국가"]} · ${product["도시"]}</span>
+                  <h3 class="product-title">${product["상품명"]}</h3>
+                </div>
+                <span class="status-pill ${missing ? "alert" : ""}">
+                  ${missing ? "가격 확인 필요" : product["가격정보상태"]}
+                </span>
+              </div>
+              <div class="theme-tags">${themes}</div>
+            </div>
+
+            <div class="info-box">
+              <div class="info-row">
+                <span>일정</span>
+                <span>${product["출발일"]} ~ ${product["귀국일"]} (${product["여행기간_일"]}일)</span>
+              </div>
+              <div class="info-row">
+                <span>출발/비행시간</span>
+                <span>${product["출발지"]} 출발 · 편도 ${product["비행시간_편도_시간"]}시간</span>
+              </div>
+              <div class="info-row">
+                <span>항공사 예시</span>
+                <span>${product["항공사_예시"]} (${product["항공편_예시"]})</span>
+              </div>
+              <div class="info-row">
+                <span>호텔명 예시</span>
+                <span>${product["호텔명_예시"]}</span>
+              </div>
+              <div class="info-row">
+                <span>호텔 위치</span>
+                <span>${product["호텔위치"]}</span>
+              </div>
+            </div>
+
+            <div class="price-box">
+              <div class="price-main">
+                <span class="label">1인 예상총경비</span>
+                <span class="amount ${missing ? "missing" : ""}">
+                  ${missing ? "가격 확인 필요" : formatKRW(product["예상총경비_1인_원"])}
+                </span>
+              </div>
+              <div class="price-sub">
+                <span>· 왕복항공료(1인): ${formatKRW(product["왕복항공료_1인_원"])}</span>
+                <span>· 숙박비(1실3박/2인): ${formatKRW(product["숙박비_1실3박_2인_원"])}</span>
+                <span>· 현지경비(1인): ${formatKRW(product["현지경비_1인_원"])}</span>
+              </div>
+            </div>
+
+            <div class="attractions-section">
+              <h4>📍 추천 관광명소 (${recAttractions.length}곳)</h4>
+              <div class="attraction-list">
+                ${attractionsHTML}
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      // 필터링 및 화면 렌더링
+      function render() {
+        const selectedDate = dateSelect.value;
+        const selectedCountry = countrySelect.value;
+        const selectedCity = citySelect.value;
+        const selectedTheme = themeSelect.value;
+        const maxBudget = budgetInput.value !== "" ? Number(budgetInput.value) : null;
+        const maxFlight = flightSelect.value !== "" ? Number(flightSelect.value) : null;
+
+        // 1. 공통 기본 조건(출발일, 국가, 도시, 여행테마, 비행시간)으로 1차 필터링
+        const baseFiltered = products.filter((p) => {
+          if (selectedDate && p["출발일"] !== selectedDate) return false;
+          if (selectedCountry && p["국가"] !== selectedCountry) return false;
+          if (selectedCity && p["도시"] !== selectedCity) return false;
+          if (selectedTheme) {
+            const themeList = (p["여행테마"] || "").split("·").map((t) => t.trim());
+            if (!themeList.includes(selectedTheme)) return false;
+          }
+          if (maxFlight !== null && Number(p["비행시간_편도_시간"]) > maxFlight) return false;
+          return true;
+        });
+
+        // 2. 가격 정보가 온전한 상품과 누락된('가격 확인 필요') 상품 분리
+        const validPriceProducts = [];
+        const missingPriceProducts = [];
+
+        baseFiltered.forEach((p) => {
+          if (isPriceMissing(p)) {
+            // 항공료 또는 숙박비가 누락된 상품은 예산 추천에서 제외하고 별도 표시
+            missingPriceProducts.push(p);
+          } else {
+            // 예산 상한 조건 적용
+            if (maxBudget !== null && Number(p["예상총경비_1인_원"]) > maxBudget) {
+              return;
+            }
+            validPriceProducts.push(p);
+          }
+        });
+
+        // 3. 요약 통계 업데이트
+        const totalDisplayCount = validPriceProducts.length + missingPriceProducts.length;
+        document.getElementById("stat-total-count").textContent = `${totalDisplayCount}건`;
+        document.getElementById("stat-breakdown").textContent =
+          `예산 추천 ${validPriceProducts.length}건 / 가격 확인 필요 ${missingPriceProducts.length}건`;
+
+        if (validPriceProducts.length > 0) {
+          const sumCost = validPriceProducts.reduce((acc, cur) => acc + Number(cur["예상총경비_1인_원"]), 0);
+          const avgCost = Math.round(sumCost / validPriceProducts.length);
+          document.getElementById("stat-avg-cost").textContent = formatKRW(avgCost);
+        } else {
+          document.getElementById("stat-avg-cost").textContent = "계산 불가 (0건)";
+        }
+
+        // 4. 추천 상품 목록 렌더링
+        const validContainer = document.getElementById("valid-products-container");
+        document.getElementById("valid-badge").textContent = `${validPriceProducts.length}건`;
+
+        if (validPriceProducts.length > 0) {
+          validContainer.innerHTML = validPriceProducts.map(createProductCardHTML).join("");
+        } else {
+          validContainer.innerHTML = `
+            <div class="empty-state" style="grid-column: 1 / -1;">
+              <p>선택하신 조건에 맞는 예산 추천 여행상품이 없습니다.</p>
+              <span>예산 상한을 높이거나 출발일, 도시, 비행시간 조건을 변경해 보세요.</span>
+            </div>
+          `;
+        }
+
+        // 5. 가격 확인 필요 상품 별도 렌더링
+        const missingWrapper = document.getElementById("missing-section-wrapper");
+        const missingContainer = document.getElementById("missing-products-container");
+        document.getElementById("missing-badge").textContent = `${missingPriceProducts.length}건`;
+
+        if (missingPriceProducts.length > 0) {
+          missingWrapper.style.display = "block";
+          missingContainer.innerHTML = missingPriceProducts.map(createProductCardHTML).join("");
+        } else {
+          missingWrapper.style.display = "none";
+          missingContainer.innerHTML = "";
+        }
+      }
+
+      // 이벤트 리스너 등록
+      dateSelect.addEventListener("change", render);
+      countrySelect.addEventListener("change", () => {
+        updateCityOptions();
+        render();
+      });
+      citySelect.addEventListener("change", render);
+      themeSelect.addEventListener("change", render);
+      budgetInput.addEventListener("input", render);
+      flightSelect.addEventListener("change", render);
+
+      resetBtn.addEventListener("click", () => {
+        dateSelect.value = "";
+        countrySelect.value = "";
+        updateCityOptions();
+        citySelect.value = "";
+        themeSelect.value = "";
+        budgetInput.value = "";
+        flightSelect.value = "";
+        render();
+      });
+
+      // 초기 실행
+      initFilters();
+      render();
+    })();
+  </script>
+</body>
+</html>
